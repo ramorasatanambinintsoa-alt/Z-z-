@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RANTO TECH</title>
+<meta name="theme-color" content="#0B2545">
+<meta name="description" content="RANTO TECH : formation en électricité domestique avec Zoky Zôzô">
+<style>
+:root{--bg:#F3F6FB;--card:#fff;--tx:#0B2545;--mu:#5b6b84;--pr:#0B2545;--ac:#FF8A00;--ac2:#FFD23F;--bd:#d9e1ee;--ok:#1b9e5a;--ko:#d6393b}
+body.dark{--bg:#0A1628;--card:#122340;--tx:#EAF1FF;--mu:#9db0cf;--bd:#223a60}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-top:env(safe-area-inset-top)}
+#splash{position:fixed;inset:0;background:#0B2545;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:opacity .5s}
+#splash h1{color:#fff;letter-spacing:.12em;margin:12px 0 4px}#splash p{color:var(--ac2);margin:0;font-size:14px}
+header{background:var(--pr);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:18px;letter-spacing:.08em}header span{color:var(--ac2);font-size:11px;display:block}
+header .sp{flex:1}button{font:inherit;cursor:pointer}
+.ib{background:none;border:1px solid #ffffff44;color:#fff;border-radius:10px;padding:6px 10px}
+main{padding:14px 14px 90px;max-width:720px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 2px;font-size:12px}nav button.on{color:var(--ac);font-weight:700}
+nav svg{display:block;margin:0 auto 2px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 10px}
+.mod{display:flex;gap:12px;align-items:center;cursor:pointer}
+.num{width:42px;height:42px;border-radius:12px;background:var(--pr);color:var(--ac2);display:grid;place-items:center;font-weight:800;flex:none}
+.mod h3{margin:0;font-size:15px}.mod small{color:var(--mu)}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 10px}
+.btn{background:var(--ac);color:#1a1200;border:0;border-radius:12px;padding:12px 16px;font-weight:700;width:100%}
+.btn.s{background:var(--pr);color:#fff}.btn.g{background:none;border:1px solid var(--bd);color:var(--tx)}
+.res{background:#FF8A0016;border-left:4px solid var(--ac);padding:10px;border-radius:8px;margin-top:10px;white-space:pre-line}
+.bd{display:flex;gap:8px;margin:10px 0;align-items:flex-end}.bd.m{flex-direction:row-reverse}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12px}
+.z .av{background:var(--ac);color:#1a1200}.m .av{background:var(--pr);color:#fff}
+.bub{padding:10px 12px;border-radius:14px;max-width:80%;font-size:14px;line-height:1.4}
+.z .bub{background:#FFD23F33;border:1px solid var(--ac2);border-bottom-left-radius:2px}.m .bub{background:var(--card);border:1px solid var(--bd);border-bottom-right-radius:2px}
+.warn{background:#d6393b18;border-left:4px solid var(--ko);padding:10px;border-radius:8px}
+.safe{background:#d6393b18;border:1px solid var(--ko);padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:6px;text-align:left}code{background:var(--bd);padding:1px 6px;border-radius:5px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px;margin:6px 0}
+.opt.ok{border-color:var(--ok);background:#1b9e5a22}.opt.ko{border-color:var(--ko);background:#d6393b22}
+h2{margin:6px 0 12px;font-size:20px}.row{display:flex;gap:8px}.row>*{flex:1}
+.cert{border:4px double var(--ac);padding:20px;text-align:center;border-radius:12px;background:var(--card)}
+.star{background:none;border:0;font-size:22px;color:var(--ac)}
+</style></head>
+<body>
+<div id="splash"><svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#13315C"/><polygon points="56,10 28,55 47,55 40,90 72,42 52,42" fill="#FF8A00"/></svg><h1>RANTO TECH</h1><p>Apprendre aujourd'hui, maîtriser demain.</p></div>
+<header><svg width="30" height="30" viewBox="0 0 100 100"><polygon points="56,10 28,55 47,55 40,90 72,42 52,42" fill="#FF8A00"/></svg><div><b>RANTO TECH</b><span>Électricité domestique</span></div><div class="sp"></div><button class="ib" id="theme">◐</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+// RANTO TECH - Contenu des cours. Pour mettre à jour : modifiez ce fichier puis relancez le build GitHub.
+// bd = [qui, texte] ; qui = "z" (Zoky Zôzô) ou "m" (mpianatra)
+window.COURSES = [
+{id:1,title:"Les bases de l'électricité",lvl:"Débutant",lessons:[
+ {t:"Inona ny électricité ? Tension, intensité, résistance",
+  bd:[["m","Zoky, inona marina ny courant électrique ?"],["z","Eritrereto ho rano ao anaty fantsona : ny rano mikoriana no INTENSITÉ (A), ny faneraserana azy no TENSION (V), ny fantsona kely no RÉSISTANCE (Ω)."],["m","Ka rehefa kely ny fantsona ?"],["z","Mihena ny rano mikoriana. Toy izany koa ny courant rehefa ambony ny résistance."]],
+  body:`<h3>Ireo habe telo fototra</h3>
+<ul><li><b>Tension (U)</b> : « tsindry » elektrika, ohatra 230 V ao an-trano. Unité : volt (V).</li>
+<li><b>Intensité (I)</b> : habetsaky ny courant mikoriana. Unité : ampère (A).</li>
+<li><b>Résistance (R)</b> : fanoherana ny fandehanan'ny courant. Unité : ohm (Ω).</li></ul>
+<p>Ny <b>puissance (P)</b> dia ny angovo ampiasain'ny fitaovana : <code>P = U × I</code>, amin'ny watt (W). 1 kW = 1000 W.</p>`},
+ {t:"Courant alternatif et continu",
+  bd:[["m","Maninona no 230 V ao an-trano fa 12 V ao amin'ny batterie ?"],["z","Ny ao an-trano dia courant alternatif (AC) : miova ny lalana in-50 isan-tsegondra (50 Hz). Ny batterie kosa continu (DC) : lalana iray foana."]],
+  body:`<h3>AC sy DC</h3><ul><li><b>AC</b> : réseau JIRAMA, prises, éclairage (230 V, 50 Hz).</li><li><b>DC</b> : batterie, panneaux solaires, téléphone, chargeur (aorian'ny adaptateur).</li></ul>
+<p>Unités : V (tension), A (intensité), Ω (résistance), W/kW (puissance), kWh (énergie / consommation).</p>`}],
+ quiz:[
+ {q:"Inona ny unité an'ny intensité ?",o:["Volt","Ampère","Ohm","Watt"],a:1,e:"Ny intensité dia refesina amin'ny ampère (A)."},
+ {q:"Combien de watts dans 2 kW ?",o:["20 W","200 W","2000 W","20 000 W"],a:2,e:"1 kW = 1000 W, donc 2 kW = 2000 W."},
+ {q:"La tension domestique habituelle est :",o:["12 V","48 V","230 V","1000 V"],a:2,e:"Ao an-trano dia 230 V monophasé no mahazatra."}]},
+{id:2,title:"Les composants électriques",lvl:"Débutant",lessons:[
+ {t:"Phase, neutre et terre",
+  bd:[["m","Zoky, inona no tsy maha-mitovy ny phase, neutre ary terre ?"],["z","PHASE no mitondra ny tension : MAMPIDI-DOZA. NEUTRE no lalana miverina. TERRE kosa fiarovana : mamoaka ny fuite de courant."],["m","Ka rehefa tsy mampiasa fitaovana, azo tsapaina ve ny phase ?"],["z","Tsia! Raha tsy voaporofo fa tsy misy tension, ataovy toa misy foana."]],
+  body:`<h3>Couleurs usuelles</h3><ul><li><b>Phase</b> : mena, mainty, volontsôkôlà (marron)</li><li><b>Neutre</b> : manga maivana</li><li><b>Terre</b> : maitso-mavo</li></ul>
+<p>Ny couleurs dia mety miovaova arakaraka ny normes ampiharina eo an-toerana : jereo foana ny norme an'ny firenena.</p>`},
+ {t:"Disjoncteur, différentiel, fusible",
+  bd:[["z","Ny DISJONCTEUR dia miaro ny fil amin'ny surcharge sy court-circuit. Ny DIFFÉRENTIEL (30 mA) kosa miaro ny OLONA amin'ny électrocution."]],
+  body:`<ul><li><b>Disjoncteur</b> : mitapaka rehefa be loatra ny courant.</li><li><b>Différentiel 30 mA</b> : mitapaka rehefa misy fuite mankany amin'ny terre (ohatra olona voatendry).</li><li><b>Fusible</b> : fil mitsonika rehefa be loatra ny courant ; soloina.</li><li><b>Interrupteur / prise / contacteur / relais / bornier</b> : fanaraha-maso, fampifandraisana ary fampitohizana.</li></ul>`}],
+ quiz:[
+ {q:"Inona no miaro ny olona amin'ny électrocution ?",o:["Fusible 16 A","Différentiel 30 mA","Interrupteur","Bornier"],a:1,e:"Ny différentiel 30 mA no mitapaka rehefa misy fuite mankany amin'ny terre."},
+ {q:"Ny fil de terre dia :",o:["Mitondra ny courant isan'andro","Fiarovana","Mitovy amin'ny phase","Tsy ilaina"],a:1,e:"Ny terre dia fiarovana ho an'ny olona sy fitaovana."}]},
+{id:3,title:"Les calculs électriques",lvl:"Intermédiaire",lessons:[
+ {t:"Loi d'Ohm et puissance",
+  bd:[["m","Manao ahoana no hamantarana ny courant amin'ny fer à repasser 1100 W ?"],["z","I = P / U = 1100 / 230 ≈ 4,8 A. Tsotra! Ampiasao ny calculateur ao amin'ny application."]],
+  body:`<h3>Formules fototra</h3><ul><li><code>U = R × I</code> (loi d'Ohm)</li><li><code>P = U × I</code></li><li><code>E (kWh) = P (kW) × temps (h)</code></li></ul>
+<p>Ohatra : lampe 100 W mandritra 5 h = 0,1 kW × 5 h = 0,5 kWh.</p>`},
+ {t:"Section des câbles et protections",
+  bd:[["z","Ny fil kely loatra dia mafana, mety hirehitra. Mifantoha amin'ny tabilao : 1,5 mm² ho an'ny éclairage (disjoncteur 10 A), 2,5 mm² ho an'ny prises (16 A)."]],
+  body:`<table><tr><th>Circuit</th><th>Section cuivre</th><th>Disjoncteur max</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>10 A</td></tr><tr><td>Prises</td><td>2,5 mm²</td><td>16 A</td></tr><tr><td>Cuisinière / four</td><td>6 mm²</td><td>32 A</td></tr></table><p>Ireo dia valiny mahazatra amin'ny installation domestique ; ny normes eo an-toerana sy ny halavan'ny câble no mamaritra ny farany. Ampiasao ny calculateur ho fanampiana, tsy solon'ny électricien qualifié.</p>`}],
+ quiz:[
+ {q:"Fitaovana 2300 W amin'ny 230 V : intensité ?",o:["1 A","10 A","23 A","100 A"],a:1,e:"I = P/U = 2300/230 = 10 A."},
+ {q:"1500 W mandritra 2 h = ?",o:["0,75 kWh","1,5 kWh","3 kWh","3000 kWh"],a:2,e:"1,5 kW × 2 h = 3 kWh."},
+ {q:"Section mahazatra ho an'ny circuit prises :",o:["0,75 mm²","1,5 mm²","2,5 mm²","16 mm²"],a:2,e:"2,5 mm² miaraka amin'ny disjoncteur 16 A."}]},
+{id:4,title:"Installation domestique",lvl:"Intermédiaire",lessons:[
+ {t:"Prise, interrupteur et va-et-vient",
+  bd:[["z","Alohan'ny asa rehetra : 1) Coupure 2) Consignation 3) VAT (vérification d'absence de tension) tamin'ny testeur na multimètre."],["m","Ary rehefa vita ireo ?"],["z","Dia afaka manomboka. Tsy mba atao mihitsy ny miasa rehefa misy tension."]],
+  body:`<h3>Circuit simple</h3><p>Ny phase dia mandalo amin'ny interrupteur alohan'ny lampe ; ny neutre mandeha mivantana any amin'ny lampe.</p>
+<h3>Va-et-vient</h3><p>Interrupteurs va-et-vient roa mifamatotra amin'ny navetteur roa : azo alefa na vonoina avy amin'ny toerana roa (ohatra : koridoro).</p>
+<h3>Tableau</h3><p>Disjoncteur général + différentiel 30 mA + circuits misaraka : éclairage, prises, cuisine, salle d'eau.</p>`}],
+ quiz:[
+ {q:"Inona no dingana voalohany alohan'ny asa ?",o:["Mikasika ny fil","Coupure de courant","Manolo fil","Manao test amin'ny rantsan-tanana"],a:1,e:"Ny coupure, consignation ary VAT no tsy maintsy atao aloha."}]},
+{id:5,title:"Schémas électriques",lvl:"Intermédiaire",lessons:[
+ {t:"Lire un schéma",
+  bd:[["z","Ny schéma dia sarintany : singa tsirairay misy symbole. Ny schéma unifilaire dia mampiseho ny circuits amin'ny tsipika tokana ; ny multifilaire kosa mampiseho ny fil rehetra."]],
+  body:`<ul><li><b>Unifilaire</b> : ankapobeny, mailaka ny tableau.</li><li><b>Multifilaire / développé</b> : fil tsirairay, ilaina amin'ny câblage.</li><li><b>Architectural</b> : toerana misy ny prises sy lampe ao amin'ny plan an-trano.</li><li><b>Monophasé</b> : Phase + Neutre (230 V). <b>Triphasé</b> : 3 phases + Neutre (400 V).</li></ul>`}],
+ quiz:[{q:"Schéma mampiseho fil rehetra :",o:["Unifilaire","Multifilaire","Architectural","Logo"],a:1,e:"Ny multifilaire no mampiseho ny fil rehetra."}]},
+{id:6,title:"Sécurité électrique",lvl:"Débutant",lessons:[
+ {t:"Protection des personnes",
+  bd:[["z","Tsy misy asa elektrisite mendrika ny ainao. Fitsipika 3 : COUPER, CONSIGNER, VÉRIFIER."]],
+  body:`<ul><li><b>Court-circuit</b> : phase mifandona amin'ny neutre → courant be dia be.</li><li><b>Surcharge</b> : fitaovana be loatra amin'ny circuit iray.</li><li><b>Électrocution</b> : courant mandalo amin'ny vatana ; 30 mA dia mety ho mahafaty.</li><li><b>Terre + différentiel 30 mA</b> : fiarovana fototra.</li></ul>
+<p class="warn">Raha misy olona voatendry : AZA kasihina mivantana. Vonoy aloha ny courant, antsoy ny 118 (na ny numéro d'urgence eo an-toerana).</p>`}],
+ quiz:[
+ {q:"Raha misy olona voatendry :",o:["Misambotra azy avy hatrany","Mamono ny courant aloha","Mandriaka rano","Miandry"],a:1,e:"Vonoy aloha ny courant mba tsy ho voatendry koa ianao."},
+ {q:"Dingana 3 alohan'ny asa :",o:["Couper, consigner, vérifier","Mihazakazaka","Manova fil","Mandray multimètre fotsiny"],a:0,e:"Coupure, consignation, vérification d'absence de tension."}]},
+{id:7,title:"Dépannage",lvl:"Avancé",lessons:[
+ {t:"Méthode de diagnostic",
+  bd:[["m","Mitapaka foana ny disjoncteur, Zoky !"],["z","Ataovy tsikelikely : esory ny fitaovana rehetra, avereno ny disjoncteur, ary mampiditra azy iray isa-mandalo. Ilay mahatonga ny tapaka no manana olana."]],
+  body:`<ul><li><b>Prise tsy mandeha</b> : jereo disjoncteur → fil mivaha ao anaty prise → bornier.</li><li><b>Disjoncteur mitapaka</b> : surcharge (be loatra ny fitaovana) na court-circuit.</li><li><b>Différentiel mitapaka</b> : fuite à la terre (fitaovana mando, fil simba).</li><li><b>Multimètre</b> : V~ ho an'ny tension AC, Ω ho an'ny continuité (tsy misy tension) ary A ho an'ny courant.</li></ul>`}],
+ quiz:[{q:"Différentiel mitapaka. Mety ho :",o:["Fuite à la terre","Lampe vaovao","Fil lava","Prise vaovao"],a:0,e:"Fuite de courant mankany amin'ny terre ny antony mahazatra."}]},
+{id:8,title:"Niveau avancé",lvl:"Avancé",lessons:[
+ {t:"Bilan de puissance et solaire",
+  bd:[["z","Ny bilan de puissance dia fitambaran'ny fitaovana rehetra mampiasa angovo, ampiasaina hisafidianana ny abonnement sy ny disjoncteur général."]],
+  body:`<ul><li>Lisitra ny fitaovana rehetra (W) → fitambarana → coefficient de simultanéité (tsy miasa miaraka foana ny zavatra rehetra).</li><li><b>Maintenance</b> : fanamarinana isan-taona ny tableau, ny serrage borniers, ny test différentiel.</li><li><b>Domotique</b> : relais, minuteries, capteurs mifehy éclairage sy prises.</li><li><b>Solaire domestique</b> : panneaux (DC) → régulateur → batterie → onduleur (AC 230 V).</li></ul>`}],
+ quiz:[{q:"Onduleur dia manova :",o:["AC ho DC","DC ho AC","Watt ho Volt","Terre ho Phase"],a:1,e:"Ny onduleur dia manova ny DC avy amin'ny batterie/panneaux ho AC 230 V."}]}
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const C=window.COURSES;
+const store={get(k,d){try{const v=localStorage.getItem('rt_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rt_'+k,JSON.stringify(v))}catch(e){}}};
+let S={done:store.get('done',{}),score:store.get('score',{}),fav:store.get('fav',{}),hist:store.get('hist',[]),dark:store.get('dark',false)};
+const save=()=>{['done','score','fav','hist','dark'].forEach(k=>store.set(k,S[k]))};
+if(S.dark)document.body.classList.add('dark');
+$('#theme').onclick=()=>{S.dark=!S.dark;document.body.classList.toggle('dark',S.dark);save()};
+setTimeout(()=>{$('#splash').style.opacity=0;setTimeout(()=>$('#splash').remove(),500)},1400);
+const tabs=[['home','Cours','M4 5h16v14H4zM8 9h8M8 13h5'],['calc','Calculs','M5 3h14v18H5zM8 7h8M8 12h2M12 12h2M8 16h2M12 16h2'],['prog','Progrès','M4 20V10M10 20V4M16 20v-8M22 20H2'],['more','Favoris','M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z']];
+let tab='home';
+function nav(){$('#nav').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${t[2]}"/></svg>${t[1]}</button>`).join('')}
+function go(t){tab=t;nav();({home,calc,prog,more})[t]();scrollTo(0,0)}
+const lk=(m,l)=>m+'-'+l;
+function modPct(m){const c=C.find(x=>x.id==m);return Math.round(100*c.lessons.filter((_,i)=>S.done[lk(m,i)]).length/c.lessons.length)}
+function home(q=''){
+ const out=C.filter(m=>!q||(m.title+JSON.stringify(m.lessons.map(l=>l.t))).toLowerCase().includes(q.toLowerCase()));
+ $('#app').innerHTML=`<div class="safe"><b>⚠ Fiarovana :</b> Aza miasa amin'ny installation rehefa misy tension. Couper → Consigner → Vérifier. Ny asa mampidi-doza dia ho an'ny électricien qualifié ihany.</div>
+ <input id="q" placeholder="Hikaroka lesona..." value="${q}" oninput="home(this.value);document.getElementById('q').focus()">
+ ${out.map(m=>`<div class="card mod" onclick="openMod(${m.id})"><div class="num">${m.id}</div><div style="flex:1"><h3>${m.title}</h3><small>${m.lvl} · ${m.lessons.length} lesona · quiz</small><div class="bar"><i style="width:${modPct(m.id)}%"></i></div></div></div>`).join('')||'<p>Tsy hita.</p>'}`;
+ const i=$('#q');if(q){i.focus();i.setSelectionRange(q.length,q.length)}
+}
+function openMod(id){
+ const m=C.find(x=>x.id==id);
+ $('#app').innerHTML=`<button class="btn g" onclick="go('home')">← Cours</button><h2>Module ${m.id} : ${m.title}</h2>
+ ${m.lessons.map((l,i)=>`<div class="card mod" onclick="openLesson(${id},${i})"><div class="num">${S.done[lk(id,i)]?'✓':i+1}</div><h3 style="flex:1">${l.t}</h3></div>`).join('')}
+ <button class="btn" onclick="startQuiz(${id})">Quiz du module</button>
+ ${S.score[id]!=null?`<p>Score farany : <b>${S.score[id]}%</b></p>`:''}`;
+}
+function openLesson(id,i){
+ const m=C.find(x=>x.id==id),l=m.lessons[i],k=lk(id,i);
+ S.hist=[{k,t:l.t,d:new Date().toLocaleDateString('fr-FR')},...S.hist.filter(h=>h.k!==k)].slice(0,30);save();
+ $('#app').innerHTML=`<button class="btn g" onclick="openMod(${id})">← ${m.title}</button>
+ <div style="display:flex;align-items:center"><h2 style="flex:1">${l.t}</h2><button class="star" onclick="fav('${k}')">${S.fav[k]?'★':'☆'}</button></div>
+ ${l.bd.map(([w,t])=>`<div class="bd ${w}"><div class="av">${w=='z'?'ZZ':'Ianao'}</div><div class="bub">${t}</div></div>`).join('')}
+ <div class="card">${l.body}</div>
+ <button class="btn" onclick="S.done['${k}']=1;save();${i+1<m.lessons.length?`openLesson(${id},${i+1})`:`openMod(${id})`}">Vita ny lesona ✓</button>`;
+}
+function fav(k){S.fav[k]=!S.fav[k];if(!S.fav[k])delete S.fav[k];save();const[a,b]=k.split('-');openLesson(+a,+b)}
+let Q=null;
+function startQuiz(id){Q={id,i:0,ok:0,ans:null};quiz()}
+function quiz(){
+ const m=C.find(x=>x.id==Q.id),q=m.quiz[Q.i];
+ if(!q){const p=Math.round(100*Q.ok/m.quiz.length);S.score[Q.id]=Math.max(p,S.score[Q.id]||0);save();
+  $('#app').innerHTML=`<h2>Valiny : ${p}%</h2><p>${Q.ok}/${m.quiz.length} marina. ${p>=70?'Tsara be ! Lasa ianao.':'Avereno ny lesona dia manandrama indray.'}</p><button class="btn" onclick="startQuiz(${Q.id})">Hanandrana indray</button><br><br><button class="btn s" onclick="openMod(${Q.id})">Hiverina</button>`;return}
+ $('#app').innerHTML=`<small>Quiz · ${Q.i+1}/${m.quiz.length}</small><h2>${q.q}</h2>${q.o.map((o,j)=>`<button class="opt" onclick="pick(${j})">${o}</button>`).join('')}<div id="fb"></div>`;
+}
+function pick(j){
+ if(Q.ans!=null)return;const m=C.find(x=>x.id==Q.id),q=m.quiz[Q.i];Q.ans=j;if(j==q.a)Q.ok++;
+ document.querySelectorAll('.opt').forEach((b,n)=>{if(n==q.a)b.classList.add('ok');else if(n==j)b.classList.add('ko')});
+ $('#fb').innerHTML=`<div class="res">${j==q.a?'✔ Marina !':'✘ Diso.'}\n${q.e}</div><br><button class="btn" onclick="Q.i++;Q.ans=null;quiz()">Manaraka</button>`;
+}
+const f=(n,d=2)=>Number(n.toFixed(d)).toString();
+function calc(){
+ $('#app').innerHTML=`<h2>Calculateurs</h2>
+ <div class="card"><h3>Loi d'Ohm (U = R × I)</h3><div class="row"><input id="o_u" type="number" placeholder="U (V)"><input id="o_r" type="number" placeholder="R (Ω)"><input id="o_i" type="number" placeholder="I (A)"></div><small>Fenoy roa, avelao foana ny iray.</small><button class="btn" onclick="ohm()">Kajy</button><div id="r_o"></div></div>
+ <div class="card"><h3>Puissance / Intensité</h3><div class="row"><input id="p_u" type="number" placeholder="U (V)" value="230"><input id="p_p" type="number" placeholder="P (W)"><input id="p_i" type="number" placeholder="I (A)"></div><small>Fenoy roa (P = U × I).</small><button class="btn" onclick="pui()">Kajy</button><div id="r_p"></div></div>
+ <div class="card"><h3>Consommation</h3><div class="row"><input id="c_p" type="number" placeholder="P (W)"><input id="c_h" type="number" placeholder="Ora/andro"><input id="c_t" type="number" placeholder="Prix kWh"></div><button class="btn" onclick="cons()">Kajy</button><div id="r_c"></div></div>
+ <div class="card"><h3>Watt ⇄ Kilowatt</h3><div class="row"><input id="w_v" type="number" placeholder="Valeur"><select id="w_u"><option value="w">W → kW</option><option value="k">kW → W</option></select></div><button class="btn" onclick="wk()">Convertir</button><div id="r_w"></div></div>
+ <div class="card"><h3>Section de câble (cuivre)</h3><div class="row"><input id="s_p" type="number" placeholder="P (W)"><input id="s_l" type="number" placeholder="Longueur (m)"></div><select id="s_t"><option value="3">Éclairage (chute max 3%)</option><option value="5" selected>Autres circuits (5%)</option></select><button class="btn" onclick="sec()">Kajy</button><div id="r_s"></div></div>
+ <div class="card"><h3>Aide au choix du disjoncteur</h3><div class="row"><input id="d_p" type="number" placeholder="P totale (W)"><input id="d_u" type="number" placeholder="U (V)" value="230"></div><button class="btn" onclick="dis()">Kajy</button><div id="r_d"></div></div>
+ <p><small>Fanampiana ihany ireto, tsy mahasolo ny normes eo an-toerana na électricien qualifié.</small></p>`;
+}
+const v=id=>{const x=parseFloat(document.getElementById(id).value);return isNaN(x)?null:x};
+const show=(id,t)=>document.getElementById(id).innerHTML=`<div class="res">${t}</div>`;
+function ohm(){let U=v('o_u'),R=v('o_r'),I=v('o_i');
+ if([U,R,I].filter(x=>x!=null).length!=2)return show('r_o','Fenoy sahaza roa ary avelao foana ny iray.');
+ if(U==null)return show('r_o',`U = R × I = ${f(R)} × ${f(I)} = ${f(R*I)} V`);
+ if(R==null&&I)return show('r_o',`R = U / I = ${f(U)} / ${f(I)} = ${f(U/I)} Ω`);
+ if(I==null&&R)return show('r_o',`I = U / R = ${f(U)} / ${f(R)} = ${f(U/R)} A`);
+ show('r_o','Tsy azo atao ny zarazaraina amin\'ny 0.')}
+function pui(){let U=v('p_u'),P=v('p_p'),I=v('p_i');
+ if(U&&P!=null&&I==null&&U)return show('r_p',`I = P / U = ${f(P)} / ${f(U)} = ${f(P/U)} A`);
+ if(U&&I!=null&&P==null)return show('r_p',`P = U × I = ${f(U)} × ${f(I)} = ${f(U*I)} W (${f(U*I/1000)} kW)`);
+ if(P&&I&&U==null)return show('r_p',`U = P / I = ${f(P/I)} V`);
+ show('r_p','Fenoy roa amin\'ny telo.')}
+function cons(){const P=v('c_p'),h=v('c_h'),t=v('c_t');if(P==null||h==null)return show('r_c','Fenoy P sy ora.');
+ const k=P/1000*h;show('r_c',`Isan'andro : ${f(k)} kWh\nIsam-bolana (30 j) : ${f(k*30)} kWh${t?`\nVidiny isam-bolana : ${f(k*30*t,0)}`:''}\nFomba : kWh = P(kW) × ora`)}
+function wk(){const x=v('w_v');if(x==null)return;show('r_w',document.getElementById('w_u').value=='w'?`${f(x)} W = ${f(x/1000,4)} kW`:`${f(x)} kW = ${f(x*1000,0)} W`)}
+const SEC=[1.5,2.5,4,6,10,16,25,35];
+function sec(){const P=v('s_p'),L=v('s_l'),pc=+document.getElementById('s_t').value;if(!P||!L)return show('r_s','Fenoy P sy halavany.');
+ const U=230,I=P/U,dU=U*pc/100,S=0.0225*2*L*I/dU;
+ const Smin=I<=10?1.5:I<=16?2.5:I<=25?4:I<=32?6:I<=45?10:16;
+ const s=SEC.find(x=>x>=Math.max(S,Smin))||'>35';
+ show('r_s',`I = ${f(P/U)} A\nS (chute ${pc}%) = (0,0225 × 2 × L × I) / ΔU = ${f(S)} mm²\nS minimum selon I = ${Smin} mm²\n➜ Section standard : ${s} mm²\nFomba : ρ cuivre ≈ 0,0225 Ω·mm²/m, 230 V monophasé.`)}
+const CAL=[2,6,10,16,20,25,32,40,50,63];
+function dis(){const P=v('d_p'),U=v('d_u')||230;if(!P)return show('r_d','Fenoy P.');const I=P/U,c=CAL.find(x=>x>=I*1.0)||'>63';
+ const s=c<=10?1.5:c<=16?2.5:c<=20?2.5:c<=25?4:c<=32?6:c<=40?10:16;
+ show('r_d',`I = ${f(I)} A\n➜ Calibre disjoncteur : ${c} A (≥ I)\n➜ Section câble mahazatra : ${s} mm²\nAmpidiro différentiel 30 mA eo amin'ny tableau.\nRaha mandeha miaraka ny fitaovana betsaka, ampiasao ny coefficient de simultanéité.`)}
+function prog(){
+ const done=Object.keys(S.done).length,tot=C.reduce((a,m)=>a+m.lessons.length,0),all=C.every(m=>(S.score[m.id]||0)>=70);
+ $('#app').innerHTML=`<h2>Ny fandrosoanao</h2><div class="card"><b>${done}/${tot}</b> lesona vita<div class="bar"><i style="width:${100*done/tot}%"></i></div></div>
+ ${C.map(m=>`<div class="card mod" onclick="openMod(${m.id})"><div class="num">${m.id}</div><div style="flex:1"><h3>${m.title}</h3><small>Lesona ${modPct(m.id)}% · Quiz ${S.score[m.id]!=null?S.score[m.id]+'%':'—'}</small></div></div>`).join('')}
+ ${all?`<div class="cert"><h2>🏆 Certificat de progression</h2><p>Hosoratana ho an'ny mpianatra nahavita ny modules rehetra RANTO TECH miaraka amin'ny score ≥ 70%.</p><b>Zoky Zôzô</b></div>`:`<p><small>Ny certificat dia misokatra rehefa ≥70% ny quiz rehetra.</small></p>`}
+ <button class="btn g" onclick="if(confirm('Hamafa ny fandrosoana ?')){S.done={};S.score={};S.hist=[];save();prog()}">Averina ny fandrosoana</button>`;
+}
+function more(){
+ const fv=Object.keys(S.fav);
+ $('#app').innerHTML=`<h2>Favoris</h2>${fv.map(k=>{const[a,b]=k.split('-'),l=C.find(x=>x.id==a).lessons[b];return`<div class="card mod" onclick="openLesson(${a},${b})"><h3>★ ${l.t}</h3></div>`}).join('')||'<p>Mbola tsy misy. Tsindrio ny ☆ ao anaty lesona.</p>'}
+ <h2>Historique</h2>${S.hist.map(h=>{const[a,b]=h.k.split('-');return`<div class="card mod" onclick="openLesson(${a},${b})"><h3 style="flex:1">${h.t}</h3><small>${h.d}</small></div>`}).join('')||'<p>Tsy misy.</p>'}`;
+}
+nav();home();
+</script>
+</body></html>
